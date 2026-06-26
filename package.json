@@ -1,0 +1,16 @@
+{
+  "name": "fund-recommender",
+  "version": "1.0.0",
+  "description": "每日基金推荐系统 - 基于天天基金真实数据的智能基金推荐工具",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "iconv-lite": "^0.7.2"
+  }
+}
