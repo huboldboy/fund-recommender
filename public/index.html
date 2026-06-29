@@ -1,17 +1,17 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>每日基金推荐系统</title>
+<title>基金慧诊 - 基于晨星5P框架的基金诊断系统</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="app-header">
   <div class="header-content">
     <div class="app-title">
-      <h1>★ 每日基金推荐</h1>
-      <span class="subtitle">基于天天基金真实数据</span>
+      <h1>★ 基金慧诊</h1>
+      <span class="subtitle">基于晨星5P框架 · 长期持有 · 定投为纲</span>
     </div>
     <div class="header-info">
       <span><span class="status-dot online" id="statusDot"></span><span id="statusText">数据源连接中...</span></span>
@@ -22,9 +22,11 @@
 
 <nav class="tab-nav" style="max-width:1200px;margin:16px auto 0;padding:0 16px;">
   <div style="display:flex;gap:4px;background:var(--bg-secondary);padding:4px;border-radius:var(--radius);width:100%;">
-    <button class="tab-btn active" data-tab="recommend">📊 基金推荐</button>
+    <button class="tab-btn active" data-tab="recommend">📊 基金优选</button>
     <button class="tab-btn" data-tab="watchlist">❤️ 我的自选<span class="badge" id="watchlistCount" style="display:none;">0</span></button>
-    <button class="tab-btn" data-tab="analysis">📈 基金分析</button>
+    <button class="tab-btn" data-tab="ranking">🏆 5P排行榜</button>
+    <button class="tab-btn" data-tab="shortterm">⚡ 短线轮动</button>
+    <button class="tab-btn" data-tab="analysis">📈 基金诊断</button>
   </div>
 </nav>
 
@@ -59,34 +61,103 @@
         <option value="monthly">近1月涨幅</option>
       </select>
       <button class="btn btn-primary" id="refreshRankBtn">↻ 刷新数据</button>
-      <span class="refresh-indicator">自动刷新: <span class="countdown" id="countdown">60</span>s</span>
     </div>
     <div id="recommendList"><div class="loading"><div class="spinner"></div><p>正在获取最新基金数据...</p></div></div>
+    <!-- 投资原则 -->
+    <div id="investmentPrinciples" style="margin-top:24px;padding:20px;background:linear-gradient(135deg,var(--bg-secondary),#1a2a3a);border-radius:var(--radius);border:1px solid var(--border-color);">
+      <div style="font-size:15px;font-weight:700;margin-bottom:12px;background:linear-gradient(135deg,#2196F3,#64B5F6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">核心投资原则</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;">
+        <div style="padding:12px 16px;background:var(--bg-card);border-radius:var(--radius-sm);border-left:3px solid var(--accent-blue);">
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);">1. 资产配置决定90%回报</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">分散投资于不同类型基金，股债搭配，比挑选单只基金重要得多</div>
+        </div>
+        <div style="padding:12px 16px;background:var(--bg-card);border-radius:var(--radius-sm);border-left:3px solid var(--accent-gold);">
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);">2. 定投>择时</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">每月固定金额买入，市场低时多买份额，高时少买，长期摊平成本</div>
+        </div>
+        <div style="padding:12px 16px;background:var(--bg-card);border-radius:var(--radius-sm);border-left:3px solid var(--color-up);">
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);">3. 长期持有是最大的alpha</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">基金平均持有期越短，亏损概率越高。持有3年以上盈利概率超80%</div>
+        </div>
+        <div style="padding:12px 16px;background:var(--bg-card);border-radius:var(--radius-sm);border-left:3px solid var(--color-down);">
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);">4. 关注费率，复利效应显著</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">每年1.5%的费率差异，20年将侵蚀约25%的最终回报</div>
+        </div>
+        <div style="padding:12px 16px;background:var(--bg-card);border-radius:var(--radius-sm);border-left:3px solid #4CAF50;">
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);">5. 基金质量 > 近期收益</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">选择5P评分高的优质基金，而非追逐近1周涨幅榜</div>
+        </div>
+        <div style="padding:12px 16px;background:var(--bg-card);border-radius:var(--radius-sm);border-left:3px solid #9C27B0;">
+          <div style="font-size:13px;font-weight:600;color:var(--text-primary);">6. 定期检视，而非每日盯盘</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">每季度或半年检视一次基金表现，关注经理变更和风格漂移</div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- TAB 2: Watchlist -->
   <div class="tab-content" id="tab-watchlist">
     <div class="filter-bar">
       <button class="btn btn-primary" id="refreshWatchlistBtn">↻ 刷新估值</button>
-      <span class="refresh-indicator">自动刷新: <span class="countdown" id="wCountdown">30</span>s</span>
+      <button class="btn btn-outline" id="portfolioBtn" onclick="UIController.togglePortfolioSettings()">📊 资产配置</button>
     </div>
+    <div class="portfolio-section" id="portfolioSection" style="margin-bottom:16px;display:none;"></div>
     <div id="watchlistContent"></div>
   </div>
 
-  <!-- TAB 3: Analysis -->
+  <!-- TAB 3: Ranking -->
+  <div class="tab-content" id="tab-ranking">
+    <div class="filter-bar">
+      <label>基金类型</label>
+      <select id="rankingTypeFilter">
+        <option value="all">全部</option>
+        <option value="gp">股票型</option>
+        <option value="hh">混合型</option>
+        <option value="zq">债券型</option>
+        <option value="zs">指数型</option>
+      </select>
+      <button class="btn btn-primary" id="loadRankingBtn" onclick="UIController.loadRanking()">↻ 刷新排名</button>
+      <span style="font-size:12px;color:var(--text-muted);margin-left:auto;">基于晨星5P框架综合评分</span>
+    </div>
+    <div id="rankingResult"><div class="loading"><div class="spinner"></div><p>正在获取数据并计算5P评分排名...</p></div></div>
+  </div>
+
+  <!-- TAB 4: Short-term Rotation -->
+  <div class="tab-content" id="tab-shortterm">
+    <div class="filter-bar">
+      <button class="btn btn-primary" id="refreshShortTermBtn" onclick="UIController.runShortTermScan()">↻ 扫描信号</button>
+      <span style="font-size:13px;color:var(--text-muted);margin-left:auto;">
+        策略：动量轮动 | 调仓：周频 | 适用：场内ETF | 风险：⚡高
+      </span>
+    </div>
+    <div id="shortTermResult">
+      <div class="empty-state">
+        <div class="icon">⚡</div>
+        <h3>短线ETF轮动系统</h3>
+        <p>基于多因子动量评分 + 均线趋势过滤，在精选ETF池中轮动操作</p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">适用对象：场内ETF（实时交易）| 持有周期：3~20个交易日 | 每次持仓：1~3只</p>
+        <br>
+        <button class="btn btn-primary" onclick="UIController.runShortTermScan()" style="padding:12px 32px;font-size:16px;">开始扫描信号</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: Analysis -->
   <div class="tab-content" id="tab-analysis">
     <div class="filter-bar">
-      <label>选择自选基金</label>
+      <label>选择基金</label>
       <select id="analysisFundSelect">
         <option value="">-- 请先添加自选基金 --</option>
       </select>
-      <button class="btn btn-primary" id="runAnalysisBtn">开始分析</button>
+      <button class="btn btn-primary" id="runAnalysisBtn">开始诊断</button>
     </div>
     <div id="analysisResult">
       <div class="empty-state">
         <div class="icon">📈</div>
-        <h3>基金分析</h3>
-        <p>选择一个自选基金，查看详细的买卖建议和技术分析</p>
+        <h3>基金诊断 — 晨星5P综合分析法</h3>
+        <p>选择一个基金，获取基于晨星(Morningstar)5P框架的全面诊断报告</p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">评估维度: 公司(Parent) · 团队(People) · 流程(Process) · 业绩(Performance) · 价格(Price)</p>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">本系统不提供短期买卖信号，而是帮助你判断基金质量和适合的投资策略</p>
       </div>
     </div>
   </div>

@@ -169,8 +169,6 @@ body {
 .empty-state .icon { font-size:48px; margin-bottom:16px; }
 .empty-state h3 { font-size:18px; margin-bottom:8px; color:var(--text-secondary); }
 .empty-state p { font-size:14px; }
-.refresh-indicator { display:inline-flex; align-items:center; gap:6px; font-size:12px; color:var(--text-muted); }
-.refresh-indicator .countdown { color:var(--accent-blue); font-weight:600; }
 .price-flash-up { animation:flashUp 1s ease; }
 .price-flash-down { animation:flashDown 1s ease; }
 @keyframes flashUp { 0% { background-color:var(--color-up-bg); } 100% { background-color:transparent; } }
@@ -406,4 +404,410 @@ body {
 /* ============ Responsive ============ */
 @media (max-width: 768px) {
     .action-main-row { grid-template-columns:1fr; }
+}
+
+/* ============ 5P 综合分析样式 ============ */
+.fivep-section {
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, #1a2a3a 100%);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+}
+.fivep-section.analysis-fivep {
+    margin-bottom: 24px;
+}
+.fivep-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #2196F3, #4CAF50, #FF9800, #E91E63, #9C27B0);
+}
+.fivep-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+.fivep-rating-badge {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: #fff;
+    padding: 3px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+.fivep-total-score {
+    font-size: 20px;
+    font-weight: 700;
+    margin-left: auto;
+}
+.fivep-conclusion-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    padding: 10px 14px;
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+    line-height: 1.6;
+    border-left: 3px solid var(--accent-blue);
+}
+.fivep-content {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+.fivep-radar-col {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 200px;
+}
+.fivep-radar-col canvas {
+    display: block;
+}
+.fivep-dims-col {
+    flex: 1;
+    min-width: 240px;
+}
+.fivep-dims-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.fivep-dim-item {
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    border: 1px solid var(--border-color);
+}
+.fivep-dim-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+.fivep-dim-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+.fivep-dim-score {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+.fivep-bar-bg {
+    width: 100%;
+    height: 6px;
+    background: rgba(90,112,133,0.2);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+.fivep-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.6s ease;
+}
+.fivep-dim-detail {
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-top: 4px;
+}
+.fivep-conclusion {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    line-height: 1.5;
+    border-left: 3px solid var(--accent-gold);
+}
+.fivep-fund-info {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    color: var(--text-muted);
+}
+.fivep-fund-info span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+@media (max-width: 768px) {
+    .fivep-content { flex-direction: column; align-items: center; }
+    .fivep-radar-col { width: 100%; }
+    .fivep-radar-col canvas { max-width: 240px; }
+    .fivep-dims-col { width: 100%; }
+    .fivep-header { font-size: 15px; }
+    .fivep-fund-info { flex-direction: column; gap: 6px; }
+}
+
+/* ============ 5P排行榜样式 ============ */
+.ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    overflow: hidden;
+    font-size: 13px;
+}
+.ranking-table th {
+    background: var(--bg-secondary);
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    white-space: nowrap;
+}
+.ranking-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+.ranking-table tbody tr:hover {
+    background: var(--bg-hover);
+}
+.rank-pos { width: 36px; text-align: center; }
+.rank-num {
+    display: inline-flex;
+    width: 26px; height: 26px;
+    align-items: center; justify-content: center;
+    border-radius: 50%;
+    font-size: 12px; font-weight: 700;
+}
+.rank-num-top {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: #fff;
+}
+.rank-num-normal {
+    background: var(--bg-secondary);
+    color: var(--text-muted);
+}
+.rank-fund-name {
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-primary);
+}
+.rank-fund-name:hover { color: var(--accent-blue); }
+.rank-fund-code {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+}
+.score-badge-sm {
+    display: inline-flex;
+    width: 36px; height: 24px;
+    align-items: center; justify-content: center;
+    border-radius: 12px;
+    font-size: 12px; font-weight: 700;
+    color: #fff;
+}
+.rank-stars { white-space: nowrap; }
+.star-rating {
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+.star-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+.rank-dims { min-width: 140px; }
+.rank-dim-mini {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 3px;
+}
+.rank-dim-mini:last-child { margin-bottom: 0; }
+.rank-dim-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+.rank-dim-bar-bg {
+    flex: 1;
+    height: 4px;
+    background: rgba(90,112,133,0.15);
+    border-radius: 2px;
+    overflow: hidden;
+}
+.rank-dim-bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+}
+.rank-dim-val {
+    font-size: 10px;
+    color: var(--text-muted);
+    width: 22px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+/* ============ 持仓配比样式 ============ */
+.portfolio-card {
+    background: linear-gradient(135deg, var(--bg-card) 0%, #1a2a3a 100%);
+    border: 1px solid var(--accent-blue);
+    border-radius: var(--radius);
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+.portfolio-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #2196F3, #64B5F6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.portfolio-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+.portfolio-input-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+.portfolio-input-row label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+.portfolio-result {
+    margin-top: 16px;
+}
+.port-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+.port-summary-item {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    text-align: center;
+}
+.port-summary-label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+.port-summary-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+.portfolio-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+.portfolio-table th {
+    background: var(--bg-card);
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+.portfolio-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+.portfolio-table tbody tr:hover { background: var(--bg-hover); }
+.port-fund-name {
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.port-fund-name:hover { color: var(--accent-blue); }
+.port-bar-bg {
+    width: 100px;
+    height: 10px;
+    background: rgba(90,112,133,0.15);
+    border-radius: 5px;
+    overflow: hidden;
+}
+.port-bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #2196F3, #64B5F6);
+}
+.port-pct {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+.port-amt {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-up);
+}
+.port-dims {
+    display: flex;
+    gap: 3px;
+}
+.port-dim-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.port-note {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--accent-gold);
+}
+.port-note p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 4px;
+}
+.port-note p:last-child { margin-bottom: 0; }
+.port-note strong { color: var(--text-primary); }
+
+@media (max-width: 1024px) {
+    .rank-dims { display: none; }
+}
+@media (max-width: 768px) {
+    .ranking-table th:nth-child(5), .ranking-table td:nth-child(5) { display: none; }
+    .ranking-table th:nth-child(6), .ranking-table td:nth-child(6) { display: none; }
+    .ranking-table th:nth-child(7), .ranking-table td:nth-child(7) { display: none; }
+    .port-summary { grid-template-columns: repeat(2, 1fr); }
+    .portfolio-table th:nth-child(7), .portfolio-table td:nth-child(7) { display: none; }
+    .portfolio-table th:nth-child(8), .portfolio-table td:nth-child(8) { display: none; }
 }
